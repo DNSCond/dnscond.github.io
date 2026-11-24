@@ -4,24 +4,48 @@ require_once "{$_SERVER['DOCUMENT_ROOT']}/require/header3/head3.php";
 create_head3($title = 'DNSCond\'s Github pages', [
         'siteOverride' => "https://dnscond.github.io", 'noVent' => true,
         'base' => ("{$_GET['isntLocalhost']}") ? '/' : '/dnscond.github.io/', 'bread' => [
-                ['text' => 'DNSCond.Github.io', 'href' => 'https://dnscond.github.io'],
+                ['text' => 'DNSCond.GitHub.io', 'href' => 'https://dnscond.github.io/'],
         ], 'localhostIconOverride' => '/dnscond.github.io/favicon.ico',
         'canonical' => 'https://dnscond.github.io/',
+        'metatags' => [['referrer', 'no-referrer']],
         'stylelinks' => ['style.css'],
-]) ?>
+]);
+header('content-security-policy: default-src *;') ?>
 <div class=divs>
-    <h1><?= $title ?></h1>
+    <h1><?= '<a href=https://github.com/DNSCond/>DNSCond</a>' . substr($title, 7) ?></h1>
     <p>Things i made
     <ul>
-        <li><a referrerpolicy=no-referrer
-               href='https://antrequest.nl/hstspreloadhistory/'
-            >HSTS Preload List History Viewer</a>. Manually updated. <a
-                    href=https://github.com/DNSCond/hstspreloadhistory
-                    referrerpolicy=no-referrer>GitHub Repository</a>.
-        <li><a referrerpolicy=no-referrer href='https://antrequest.nl/'
-            >Character gallery</a>. Manually updated. <a
-                    href=https://github.com/DNSCond/gallery
-                    referrerpolicy=no-referrer>GitHub Repository</a>.
-        <li><a referrerpolicy=no-referrer href=topng/index.html>PNG Converter</a>.</li>
+        <li><p><a href=https://antrequest.nl/>Character gallery</a>. Manually
+                updated. <a href=https://github.com/DNSCond/gallery/>GitHub Repository</a>.
+        <li><p><a href=https://antrequest.nl/dollmaker3/>Dollmaker</a>. Manually updated.
+                <a href=https://github.com/DNSCond/dollmaker3/>GitHub Repository</a>.
+        <li><p><a href=https://antrequest.nl/hstspreloadhistory/>HSTS Preload List History Viewer</a>.
+                Manually updated. <a href=https://github.com/DNSCond/hstspreloadhistory>GitHub Repository</a>.
     </ul>
+</div>
+<div class=divs>
+    <h2>Convert Any Image File To Image/PNG</h2>
+    <label>File to convert to png: <input type=file accept=image/*></label>
+    <button type=submit>convert in browser</button>
+    <noscript>please enable javascript</noscript>
+    <a class=a hidden>Download</a>
+    <ol></ol>
+    <script type=module>
+        const input = document.querySelector('input[type=file]'),
+            a = document.querySelector('a.a'), ol = document.querySelector('ol');
+        document.querySelector('button[type=submit]').addEventListener('click',
+            () => createImageBitmap(input.files[0]).then(imageBitmap => {
+                const offscreenCanvas = new OffscreenCanvas(imageBitmap.width, imageBitmap.height),
+                    ctx = offscreenCanvas.getContext("2d");
+                ctx.drawImage(imageBitmap, 0, 0, imageBitmap.width, imageBitmap.height);
+                return offscreenCanvas.convertToBlob();
+            }).then(blob => {
+                a.download = Date();
+                const blobHref = URL.createObjectURL(blob);
+                a.href = blobHref;
+                a.click();
+                return new Promise(resolve => setTimeout(resolve, 5000)).then(() => blobHref);
+            }).then(URL.revokeObjectURL).catch(error => ol.append(Object.assign(document.createElement('li'), {textContent: String(error),})),));
+    </script>
+    <p>* must be supported (renderable) by your browser.
 </div>

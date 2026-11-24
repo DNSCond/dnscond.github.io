@@ -1,12 +1,10 @@
-import requests, pathlib, json, re, time
-from math import floor
+import requests, pathlib, json, re
 
 
 def main():
     fetch_queue = (
         # path url, path fs,
         ('dnscond.github.io/index.php', 'index.php',),
-        ('dnscond.github.io/projects/index.php', 'projects/index.php',),
         ('require/header3/domContentLoadedPromise.js', 'require/header3/domContentLoadedPromise.js',),
         ('require/header3/ANTStylesheet.css', 'require/header3/ANTStylesheet.css',),
         ('require/JSONScript.js', 'require/JSONScript.js',),
