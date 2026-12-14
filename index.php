@@ -29,10 +29,10 @@ header('content-security-policy: default-src *;') ?>
     <button type=submit>convert in browser</button>
     <noscript>please enable javascript</noscript>
     <a class=a hidden>Download</a>
-    <ol></ol>
+    <ol class=errors></ol>
     <script type=module>
         const input = document.querySelector('input[type=file]'),
-            a = document.querySelector('a.a'), ol = document.querySelector('ol');
+            a = document.querySelector('a.a'), ol = document.querySelector('ol.errors');
         document.querySelector('button[type=submit]').addEventListener('click',
             () => createImageBitmap(input.files[0]).then(imageBitmap => {
                 const offscreenCanvas = new OffscreenCanvas(imageBitmap.width, imageBitmap.height),

@@ -27,21 +27,21 @@ def main():
                 b"<link href='/require/header3/nightLight\\.css\\.php\\?n=[01]' rel=stylesheet>",
                 b"<link href='/require/header3/nightLight.css' rel=stylesheet>", cont)
             file.write(cont)
-    for i in pathlib.Path('blog').iterdir():
-        if i.suffix == '.php':
-            url = f'http://localhost/dnscond.github.io/blog/{i.name}?isntLocalhost=1'
-            resp = requests.get(url)
-            # noinspection unresolved-references
-            path = basepath / 'blog' / i.with_suffix('.html').name
-            with open(path, 'wb') as file:
-                cont = resp.content
-                cont = re.sub(
-                    b'type=application/prs\\.blog\\+json>([^<]+)</script>',
-                    (lambda match: replacer(match, cont)), cont)
-                cont = re.sub(
-                    b"<link href='/require/header3/nightLight\\.css\\.php\\?n=[01]' rel=stylesheet>",
-                    b"<link href='/require/header3/nightLight.css' rel=stylesheet>", cont)
-                file.write(cont)
+    # for i in pathlib.Path('blog').iterdir():
+    #     if i.suffix == '.php':
+    #         url = f'http://localhost/dnscond.github.io/blog/{i.name}?isntLocalhost=1'
+    #         resp = requests.get(url)
+    #         # noinspection unresolved-references
+    #         path = basepath / 'blog' / i.with_suffix('.html').name
+    #         with open(path, 'wb') as file:
+    #             cont = resp.content
+    #             cont = re.sub(
+    #                 b'type=application/prs\\.blog\\+json>([^<]+)</script>',
+    #                 (lambda match: replacer(match, cont)), cont)
+    #             cont = re.sub(
+    # b"<link href='/require/header3/nightLight\\.css\\.php\\?n=[01]' rel=stylesheet>",
+    # b"<link href='/require/header3/nightLight.css' rel=stylesheet>", cont)
+    #             file.write(cont)
     with open('./require/header3/nightLight.css', 'wb') as file:
         resp = requests.get('http://localhost/require/header3/nightLight.css.php')
         file.write(resp.content)
