@@ -10,18 +10,27 @@ create_head3($title = 'DNSCond\'s Github pages', [
         'metatags' => [['referrer', 'no-referrer']],
         'stylelinks' => ['style.css'],
 ]);
-header('content-security-policy: default-src *;') ?>
+header_remove('content-security-policy') ?>
 <div class=divs>
     <h1><?= '<a href=https://github.com/DNSCond/>DNSCond</a>' . substr($title, 7) ?></h1>
-    <p>Things i made
+    <h2>Things i made on my own site</h2>
     <ul>
         <li><p><a href=https://antrequest.nl/>Character gallery</a>. Manually
                 updated. <a href=https://github.com/DNSCond/gallery/>GitHub Repository</a>.
         <li><p><a href=https://antrequest.nl/dollmaker3/>Dollmaker</a>. Manually updated.
                 <a href=https://github.com/DNSCond/dollmaker3/>GitHub Repository</a>.
-        <li><p><a href=https://antrequest.nl/hstspreloadhistory/>HSTS Preload List History Viewer</a>.
-                Manually updated. <a href=https://github.com/DNSCond/hstspreloadhistory>GitHub Repository</a>.
+        <li><p><a href=https://antrequest.nl/gallery/comics>Comics</a>. Manually updated.
+        </li><!--<li><p><a href=https://antrequest.nl/hstspreloadhistory/>HSTS Preload List History Viewer</a>.
+            Manually updated. <a href=https://github.com/DNSCond/hstspreloadhistory>GitHub Repository</a>.-->
     </ul>
+</div>
+<div class=divs>
+    <h2>Resources</h2>
+    <UL>
+        <LI><p><A HREF=https://developer.mozilla.org/en-US/>MDN (developer.mozilla.org)</A>
+        <li><P><A HREF=https://developers.reddit.com/>Devvit (developers.reddit.com)</A>
+        <LI><P><a HREF=https://github.com/>Github (github.com)</a>
+    </UL>
 </div>
 <div class=divs>
     <h2>Convert Any Image File To Image/PNG</h2>
