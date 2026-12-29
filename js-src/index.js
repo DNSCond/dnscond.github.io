@@ -5,11 +5,26 @@ import path from "node:path";
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 await fs.mkdir(path.resolve(dirname, "../dist"), {recursive: true});
 
-const files = await fs.readdir(path.resolve(dirname, '..'));
-await Promise.all(files.map(async fileName => {
-    if (fileName.endsWith('.html') || fileName.endsWith('.css')
-        || fileName.endsWith('.js') || fileName.endsWith('.ico')
-        || fileName.endsWith('.ico')) {
-        console.log(fileName);
+// top level directory.
+let pathName = path.resolve(dirname, '..');
+{
+    const files = await fs.readdir(pathName);
+    await Promise.all(files.map(async fileName => {
+        if (fileName.endsWith('.html') || fileName.endsWith('.css')
+            || fileName.endsWith('.js') || fileName.endsWith('.ico')) {
+            await fs.readFile(path.resolve(pathName, fileName), {encoding: 'utf8'}).then(
+                content => fs.writeFile(path.resolve(dirname, "../dist", fileName), content)
+            );
+        }
+    }));
+}
+const outdir = path.resolve(dirname, '../dist');
+{
+    for (const fileName of [
+        'require/header3/ANTStylesheet.css',
+        'require/header3/domContentLoadedPromise.js',
+        'require/JSONScript.js', 'gallery/favicon.ico']) {
+        await fs.mkdir(path.dirname(fileName), {recursive: true});
+        await fs.copyFile(path.resolve(pathName, fileName), path.resolve(outdir, fileName));
     }
-}));
+}
