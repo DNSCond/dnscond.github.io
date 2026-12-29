@@ -20,6 +20,7 @@ for (const fileName of [
 async function moveFiles(...rest) {
     const pathName = path.resolve(base, ...rest);
     const files = await fs.readdir(pathName);
+    await fs.mkdir(path.resolve(outdir, ...rest), {recursive: true});
     await Promise.all(files.map(async fileName => {
         if (fileName.endsWith('.html') || fileName.endsWith('.css')
             || fileName.endsWith('.js')) {
