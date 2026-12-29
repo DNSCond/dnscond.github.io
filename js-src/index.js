@@ -4,11 +4,11 @@ import path from "node:path";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 await fs.mkdir(path.resolve(dirname, "../dist"), {recursive: true});
+const outdir = path.resolve(dirname, '../dist');
 const base = path.resolve(dirname, '..');
 await moveFiles();
 await moveFiles('blog');
 
-const outdir = path.resolve(dirname, '../dist');
 for (const fileName of [
     'require/header3/ANTStylesheet.css',
     'require/header3/domContentLoadedPromise.js',
