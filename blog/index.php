@@ -1,6 +1,5 @@
 <?php use function ANTHeader\create_head3;
 
-$BLOGURL = "{$_SERVER['HTTP_XFILENAME']}";
 require_once "{$_SERVER['DOCUMENT_ROOT']}/require/header3/head3.php";
 create_head3($title = 'DNSCond\'s Blog', [
     'siteOverride' => "https://dnscond.github.io", 'stylelinks' => ['style.css'],
