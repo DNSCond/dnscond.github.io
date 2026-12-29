@@ -9,19 +9,16 @@ await moveFiles();
 await moveFiles('blog');
 
 const outdir = path.resolve(dirname, '../dist');
-{
-    const pathName = path.resolve(base, '..');
-    for (const fileName of [
-        'require/header3/ANTStylesheet.css',
-        'require/header3/domContentLoadedPromise.js',
-        'require/JSONScript.js', 'gallery/favicon.ico']) {
-        await fs.mkdir(path.dirname(path.resolve(outdir, fileName)), {recursive: true});
-        await fs.copyFile(path.resolve(pathName, fileName), path.resolve(outdir, fileName));
-    }
+for (const fileName of [
+    'require/header3/ANTStylesheet.css',
+    'require/header3/domContentLoadedPromise.js',
+    'require/JSONScript.js', 'gallery/favicon.ico']) {
+    await fs.mkdir(path.dirname(path.resolve(outdir, fileName)), {recursive: true});
+    await fs.copyFile(path.resolve(base, fileName), path.resolve(outdir, fileName));
 }
 
 async function moveFiles(...rest) {
-    const pathName = path.resolve(base, '..', ...rest);
+    const pathName = path.resolve(base, ...rest);
     const files = await fs.readdir(pathName);
     await Promise.all(files.map(async fileName => {
         if (fileName.endsWith('.html') || fileName.endsWith('.css')
