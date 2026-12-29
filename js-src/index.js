@@ -11,10 +11,12 @@ let pathName = path.resolve(dirname, '..');
     const files = await fs.readdir(pathName);
     await Promise.all(files.map(async fileName => {
         if (fileName.endsWith('.html') || fileName.endsWith('.css')
-            || fileName.endsWith('.js') || fileName.endsWith('.ico')) {
+            || fileName.endsWith('.js')) {
             await fs.readFile(path.resolve(pathName, fileName), {encoding: 'utf8'}).then(
                 content => fs.writeFile(path.resolve(dirname, "../dist", fileName), content)
             );
+        } else if (fileName.endsWith('.ico')) {
+            await fs.copyFile(path.resolve(pathName, fileName), path.resolve(dirname, "../dist", fileName));
         }
     }));
 }
