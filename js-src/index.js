@@ -3,6 +3,7 @@ import {fileURLToPath} from "node:url";
 import path from "node:path";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+await fs.rm( path.resolve(dirname, '../dist'), {recursive: true, force: true});
 await fs.mkdir(path.resolve(dirname, "../dist"), {recursive: true});
 const outdir = path.resolve(dirname, '../dist');
 const base = path.resolve(dirname, '..');

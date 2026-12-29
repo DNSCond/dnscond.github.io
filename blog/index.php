@@ -4,13 +4,11 @@ $BLOGURL = "{$_SERVER['HTTP_XFILENAME']}";
 require_once "{$_SERVER['DOCUMENT_ROOT']}/require/header3/head3.php";
 create_head3($title = 'DNSCond\'s Blog', [
     'siteOverride' => "https://dnscond.github.io", 'stylelinks' => ['style.css'],
-    'base' => ("{$_GET['isntLocalhost']}") ? '/' : '/dnscond.github.io/', 'bread' => [
+    'base' => '/', 'metatags' => [['referrer', 'no-referrer']], 'bread' => [
         ['text' => 'DNSCond.GitHub.io', 'href' => 'https://dnscond.github.io/'],
         ['text' => 'Blog', 'href' => 'https://dnscond.github.io/blog/'],
     ], 'localhostIconOverride' => '/dnscond.github.io/favicon.ico',
-    'canonical' => 'https://dnscond.github.io/blog/',
-    'metatags' => [['referrer', 'no-referrer']],
-    'noVent' => true,
+    'canonical' => 'https://dnscond.github.io/blog/', 'noVent' => true,
 ]);
 $data = json_decode(file_get_contents('php://input'), true);
 //echo '<script type=application/json is=output-script>' . json_encode($data, JSON_PRETTY_PRINT) . '</script>';

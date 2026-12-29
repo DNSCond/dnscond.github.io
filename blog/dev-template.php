@@ -5,13 +5,12 @@ $BLOGURL = "{$_SERVER['HTTP_XFILENAME']}";
 require_once "{$_SERVER['DOCUMENT_ROOT']}/require/header3/head3.php";
 create_head3($title = "{$_SERVER['HTTP_XTITLE']}", [
     'siteOverride' => "https://dnscond.github.io", 'stylelinks' => ['style.css'],
-    'base' => ("{$_GET['isntLocalhost']}") ? '/' : '/dnscond.github.io/', 'bread' => [
+    'base' => '/', 'metatags' => [['referrer', 'no-referrer']], 'bread' => [
         ['text' => 'DNSCond.GitHub.io', 'href' => 'https://dnscond.github.io/'],
         ['text' => 'Blog', 'href' => 'https://dnscond.github.io/blog/'],
         ['text' => "{$_SERVER['HTTP_XTITLE']}", 'href' => "https://dnscond.github.io/blog/$BLOGURL"],
     ], 'localhostIconOverride' => '/dnscond.github.io/favicon.ico', 'noVent' => true,
     'canonical' => "https://dnscond.github.io/blog/$BLOGURL",
-    'metatags' => [['referrer', 'no-referrer']],
 ]);
 $author = $_SERVER['HTTP_FAUTHOR'];
 $title = htmlspecialchars12($title);
