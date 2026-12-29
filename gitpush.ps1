@@ -9,6 +9,10 @@ $separator = "---"
 
 $commitMessage = $Message -join " "
 
+python build.py
+
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 git add .
 
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

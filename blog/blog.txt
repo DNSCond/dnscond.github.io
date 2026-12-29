@@ -1,10 +1,4 @@
---- 2026-01-01T12:34:56Z TEST
-content-type: text/html
-title: my test
+--- 2026-12-29T21:26:12 DNSCond
+title: My First Post
 
-<p>TEST HTML</p>
---- 2024-07-06T12:34:56Z TEST
-content-type: text/html
-TITLE: TEST
-
-<p>TEST HTML</p>
+<p>Congratulations ME. i have make a blog spot for me to post on.
