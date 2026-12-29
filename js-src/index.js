@@ -23,11 +23,11 @@ async function moveFiles(...rest) {
     await Promise.all(files.map(async fileName => {
         if (fileName.endsWith('.html') || fileName.endsWith('.css')
             || fileName.endsWith('.js')) {
-            await fs.readFile(path.resolve(pathName, ...rest, fileName), {encoding: 'utf8'}).then(
+            await fs.readFile(path.resolve(pathName, fileName), {encoding: 'utf8'}).then(
                 content => fs.writeFile(path.resolve(dirname, "../dist", ...rest, fileName), content)
             );
         } else if (fileName.endsWith('.ico')) {
-            await fs.copyFile(path.resolve(pathName, ...rest, fileName),
+            await fs.copyFile(path.resolve(pathName, fileName),
                 path.resolve(dirname, "../dist", ...rest, fileName));
         }
     }));
