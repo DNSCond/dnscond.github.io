@@ -10,5 +10,6 @@ await Promise.all(files.map(async fileName => {
     if (fileName.endsWith('.html') || fileName.endsWith('.css')
         || fileName.endsWith('.js') || fileName.endsWith('.ico')
         || fileName.endsWith('.ico')) {
+        console.log(fileName);
     }
 }));
