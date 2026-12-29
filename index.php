@@ -22,6 +22,7 @@ header_remove('content-security-policy') ?>
         <li><p><a href=https://antrequest.nl/dollmaker3/>Dollmaker</a>. Manually updated.
                 <a href=https://github.com/DNSCond/dollmaker3/>GitHub Repository</a>.
         <li><p><a href=https://antrequest.nl/gallery/comics>Comics</a>. Manually updated.
+        <li><p><a href=https://github.com/DNSCond/dnscond.github.io/>DNSCond.GitHub.io</a>.
         </li><!--<li><p><a href=https://antrequest.nl/hstspreloadhistory/>HSTS Preload List History Viewer</a>.
             Manually updated. <a href=https://github.com/DNSCond/hstspreloadhistory>GitHub Repository</a>.-->
     </ul>
