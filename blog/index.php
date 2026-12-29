@@ -12,7 +12,7 @@ create_head3($title = 'DNSCond\'s Blog', [
 ]);
 $data = json_decode(file_get_contents('php://input'), true);
 //echo '<script type=application/json is=output-script>' . json_encode($data, JSON_PRETTY_PRINT) . '</script>';
-echo "<DiV><h1>$title</h1><OL>";
+echo "<DiV class=divs><h1>$title</h1><OL>";
 foreach ($data as $item) {
     echo "\n<LI><ARTicle><H2><a href=/blog/{$item['url']}>{$item['headers']['xtitle']}</a></H2>Written by"
         . " <span>{$item['user']}</span> at " . mktimeTag(+$item['datetime']) . "</ARTicle>";
