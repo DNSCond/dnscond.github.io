@@ -24,7 +24,7 @@ const outdir = path.resolve(dirname, '../dist');
         'require/header3/ANTStylesheet.css',
         'require/header3/domContentLoadedPromise.js',
         'require/JSONScript.js', 'gallery/favicon.ico']) {
-        await fs.mkdir(path.dirname(fileName), {recursive: true});
+        await fs.mkdir(path.dirname(path.resolve(outdir, fileName)), {recursive: true});
         await fs.copyFile(path.resolve(pathName, fileName), path.resolve(outdir, fileName));
     }
 }
