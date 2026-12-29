@@ -7,9 +7,11 @@ await fs.mkdir(path.resolve(dirname, "../dist"), {recursive: true});
 
 const files = await fs.readdir(dirname);
 await Promise.all(files.map(async fileName => {
+    console.log('fileName', fileName, fileName.endsWith('.html') || fileName.endsWith('.css')
+        || fileName.endsWith('.js') || fileName.endsWith('.ico')
+        || fileName.endsWith('.ico'));
     if (fileName.endsWith('.html') || fileName.endsWith('.css')
         || fileName.endsWith('.js') || fileName.endsWith('.ico')
         || fileName.endsWith('.ico')) {
-        console.log(fileName);
     }
 }));
