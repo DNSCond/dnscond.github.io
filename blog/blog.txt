@@ -1,0 +1,10 @@
+--- 2026-01-01T12:34:56Z TEST
+content-type: text/html
+title: my test
+
+<p>TEST HTML</p>
+--- 2024-07-06T12:34:56Z TEST
+content-type: text/html
+TITLE: TEST
+
+<p>TEST HTML</p>
