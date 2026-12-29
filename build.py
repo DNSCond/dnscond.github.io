@@ -1,4 +1,4 @@
-import requests, pathlib, json, re
+import requests, pathlib, re
 
 
 def main():
@@ -9,8 +9,6 @@ def main():
         ('require/header3/ANTStylesheet.css', 'require/header3/ANTStylesheet.css',),
         ('require/JSONScript.js', 'require/JSONScript.js',),
         ('gallery/favicon.ico', 'gallery/favicon.ico',),
-        ('dnscond.github.io/clock/index.php', 'clock/index.php',),
-        ('dnscond.github.io/topng/index.php', 'topng/index.php',),
     )
 
     basepath = pathlib.Path(r'D:\var\www\BOTs\dnscond.github.io')
@@ -27,34 +25,10 @@ def main():
                 b"<link href='/require/header3/nightLight\\.css\\.php\\?n=[01]' rel=stylesheet>",
                 b"<link href='/require/header3/nightLight.css' rel=stylesheet>", cont)
             file.write(cont)
-    # for i in pathlib.Path('blog').iterdir():
-    #     if i.suffix == '.php':
-    #         url = f'http://localhost/dnscond.github.io/blog/{i.name}?isntLocalhost=1'
-    #         resp = requests.get(url)
-    #         # noinspection unresolved-references
-    #         path = basepath / 'blog' / i.with_suffix('.html').name
-    #         with open(path, 'wb') as file:
-    #             cont = resp.content
-    #             cont = re.sub(
-    #                 b'type=application/prs\\.blog\\+json>([^<]+)</script>',
-    #                 (lambda match: replacer(match, cont)), cont)
-    #             cont = re.sub(
-    # b"<link href='/require/header3/nightLight\\.css\\.php\\?n=[01]' rel=stylesheet>",
-    # b"<link href='/require/header3/nightLight.css' rel=stylesheet>", cont)
-    #             file.write(cont)
     with open('./require/header3/nightLight.css', 'wb') as file:
         resp = requests.get('http://localhost/require/header3/nightLight.css.php')
         file.write(resp.content)
     pass
-
-
-def replacer(match, _html):
-    # return match.group(0)
-    inner_content = json.loads(match.group(1))  # , indent=2
-    inner_content['content-type'] = 'text/html'
-    # inner_content['buildTimeMS'] = floor(time.time()) * 1000
-    modified_content = json.dumps(inner_content, indent=2).replace('<', '\\u003c').encode('utf8')
-    return b'type=application/prs.blog+json>' + modified_content + b'</script>'
 
 
 if __name__ == '__main__':

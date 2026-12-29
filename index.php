@@ -13,7 +13,9 @@ create_head3($title = 'DNSCond\'s Github pages', [
 header_remove('content-security-policy') ?>
 <div class=divs>
     <h1><?= '<a href=https://github.com/DNSCond/>DNSCond</a>' . substr($title, 7) ?></h1>
-    <h2>Things i made on my own site</h2>
+    <p>Im <a href=https://github.com/DNSCond/>DNSCond</a> and i make WebSites and ANTRequest's code.
+    <h2>Things i made</h2>
+    <h3>On my own site</h3>
     <ul>
         <li><p><a href=https://antrequest.nl/>Character gallery</a>. Manually
                 updated. <a href=https://github.com/DNSCond/gallery/>GitHub Repository</a>.
@@ -27,9 +29,9 @@ header_remove('content-security-policy') ?>
 <div class=divs>
     <h2>Resources</h2>
     <UL>
-        <LI><p><A HREF=https://developer.mozilla.org/en-US/>MDN (developer.mozilla.org)</A>
-        <li><P><A HREF=https://developers.reddit.com/>Devvit (developers.reddit.com)</A>
-        <LI><P><a HREF=https://github.com/>Github (github.com)</a>
+        <LI><p><A href=https://developer.mozilla.org/en-US/>MDN (developer.mozilla.org)</A>
+        <li><P><A href=https://developers.reddit.com/>Devvit (developers.reddit.com)</A>
+        <LI><P><a href=https://github.com/>Github (github.com)</a>
     </UL>
 </div>
 <div class=divs>
