@@ -4,12 +4,12 @@ use function Helpers\htmlspecialchars12;
 $BLOGURL = "{$_SERVER['HTTP_XFILENAME']}";
 require_once "{$_SERVER['DOCUMENT_ROOT']}/require/header3/head3.php";
 create_head3($title = "{$_SERVER['HTTP_XTITLE']}", [
-    'siteOverride' => "https://dnscond.github.io", 'stylelinks' => ['style.css'],
+    'siteOverride' => "https://dnscond.github.io", 'noVent' => true,
     'base' => '/', 'metatags' => [['referrer', 'no-referrer']], 'bread' => [
         ['text' => 'DNSCond.GitHub.io', 'href' => 'https://dnscond.github.io/'],
         ['text' => 'Blog', 'href' => 'https://dnscond.github.io/blog/'],
         ['text' => "{$_SERVER['HTTP_XTITLE']}", 'href' => "https://dnscond.github.io/blog/$BLOGURL"],
-    ], 'localhostIconOverride' => '/favicon.ico', 'noVent' => true,
+    ], 'localhostIconOverride' => '/favicon.ico', 'stylelinks' => ['style.css', 'data:text/css,h1{}'],
     'canonical' => "https://dnscond.github.io/blog/$BLOGURL",
 ]);
 $author = $_SERVER['HTTP_FAUTHOR'];
