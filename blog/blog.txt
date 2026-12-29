@@ -1,4 +1,4 @@
---- 2026-12-29T21:26:12 DNSCond
+--- 2026-12-29T21:26:12Z DNSCond
 title: My First Post
 
 <p>Congratulations ME. i have make a blog spot for me to post on.

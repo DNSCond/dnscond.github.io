@@ -13,6 +13,8 @@ python build.py
 
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+Write-Output $separator
+
 git add .
 
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
