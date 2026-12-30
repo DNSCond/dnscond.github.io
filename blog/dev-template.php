@@ -17,7 +17,7 @@ $author = $_SERVER['HTTP_FAUTHOR'];
 $title = htmlspecialchars12($title);
 header_remove('content-security-policy');
 //echo '<script type=application/json is=output-script>' . json_encode($_SERVER, JSON_PRETTY_PRINT) . '</script>';
-echo "<DiV class=divs><Main id=main><ARTicle><header><H1>$title</H1>\nWritten by <span>$author"
+echo "<DiV class=divs><Main id=main><ARTicle class=sans-serif><header><H1>$title</H1>\nWritten by <span>$author"
     . "</span> at " . mktimeTag(+$_SERVER['HTTP_FDATETIME']) . "</header>\n";
 readfile('php://input');
 echo "\n</ARTicle></Main></DiV>";

@@ -5,7 +5,7 @@ import requests, pathlib, re, json
 def main():
     fetch_queue = [
         # path url, path fs,
-        ('dnscond.github.io/index.php', 'index.php',),
+        # ('dnscond.github.io/index.php', 'index.php',),
         ('require/header3/domContentLoadedPromise.js', 'require/header3/domContentLoadedPromise.js',),
         ('require/header3/ANTStylesheet.css', 'require/header3/ANTStylesheet.css',),
         ('require/JSONScript.js', 'require/JSONScript.js',),
@@ -41,23 +41,25 @@ def main():
         body_text = ('<SCRIPT type=application/prs.blog+json>'
                      f"{script}</SCRIPT>\n{entry['body']}")
         entry['headers'] = {f'x{k}': v for k, v in entry['headers'].items()}
+        file_name = datetime.fromtimestamp(entry['datetime'], tz=timezone.utc).strftime("%Y%m%dT%H%M%S")
         entry['headers']['fDatetime'] = str(entry['datetime'])
+        entry['headers']['xFileName'] = file_name + '.html'
         entry['headers']['fAuthor'] = entry['user']
         body = requests.post(url, data=body_text, headers=entry['headers']).content
-        file_name = datetime.fromtimestamp(entry['datetime'], tz=timezone.utc).strftime("%Y%m%dT%H%M%S")
         with open((basepath / 'blog' / (file_name + '.html')), 'wb') as file:
             file.write(body)
         # with open((basepath / 'blog' / (file_name + '.json')), 'wt', encoding='utf8') as file:
         #     json.dump(entry, file, indent=2)
         entry['url'] = file_name + '.html'
         entries.append(entry)
-    body = requests.post(
-        'http://localhost/dnscond.github.io/blog/index.php',
-        json=entries).content
+    body = requests.post('http://localhost/dnscond.github.io/blog/index.php', json=entries).content
     with open((basepath / 'blog' / 'index.html'), 'wb') as file:
         file.write(body)
-    with open('./require/header3/nightLight.css', 'wb') as file:
+    body = requests.post('http://localhost/dnscond.github.io/index.php', json=entries).content
+    with open((basepath / 'index.html'), 'wb') as file:
+        file.write(body)
         resp = requests.get('http://localhost/require/header3/nightLight.css.php')
+    with open('./require/header3/nightLight.css', 'wb') as file:
         file.write(resp.content)
     pass
 

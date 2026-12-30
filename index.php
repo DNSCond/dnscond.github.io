@@ -2,13 +2,12 @@
 
 require_once "{$_SERVER['DOCUMENT_ROOT']}/require/header3/head3.php";
 create_head3($title = 'DNSCond\'s Github pages', [
-        'siteOverride' => "https://dnscond.github.io", 'noVent' => true,
+        'siteOverride' => "https://dnscond.github.io", 'stylelinks' => ['style.css'],
         'base' => ("{$_GET['isntLocalhost']}") ? '/' : '/dnscond.github.io/', 'bread' => [
                 ['text' => 'DNSCond.GitHub.io', 'href' => 'https://dnscond.github.io/'],
-        ], 'localhostIconOverride' => '/dnscond.github.io/favicon.ico',
-        'canonical' => 'https://dnscond.github.io/',
+        ], 'localhostIconOverride' => '/dnscond.github.io/favicon.ico', 'noVent' => true,
+        'canonical' => 'https://dnscond.github.io/', 'class' => ['sans-serif'],
         'metatags' => [['referrer', 'no-referrer']],
-        'stylelinks' => ['style.css'],
 ]);
 header_remove('content-security-policy') ?>
 <div class=divs>
@@ -35,6 +34,20 @@ header_remove('content-security-policy') ?>
         <LI><P><a href=https://github.com/>Github (github.com)</a>
     </UL>
 </div>
+<div class=divs><?= '<h2>DNSCond\'s Blog</h2><OL>';
+    $data = json_decode(file_get_contents('php://input'), true);
+    foreach ($data as $item) echo "\n<LI><ARTicle><H2><a href=/blog/{$item['url']}>{$item['headers']['xtitle']}</a>" .
+            "</H2>Written by <span>{$item['user']}</span> at " . mktimeTag(+$item['datetime']) . "</ARTicle>";
+    function mktimeTag(int $unixSeconds): string
+    {
+        $whatwg = 'Y-m-d\\TH:i:s\\Z';
+        $displayfromat = 'M d Y H:i \\U\\T\\C';
+        $htmltime = gmdate($whatwg, $unixSeconds);
+        $displaytime = gmdate($displayfromat, $unixSeconds);
+        return "<Time DateTime=$htmltime>$displaytime</Time>";
+    }
+
+    echo "\n</OL>" ?></div>
 <div class=divs>
     <h2>Convert Any Image File To Image/PNG</h2>
     <label>File to convert to png: <input type=file accept=image/*></label>
