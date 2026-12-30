@@ -9,12 +9,12 @@
     padding: 1ch;
 }
 
-pre:has(>code[data-wrong]) {
+pre:has(>code[data-wrong]), pre > code[data-wrong] {
     background-color: tomato;
     color: black;
 }
 
-pre:has(>code[data-right]) {
+pre:has(>code[data-right]), pre > code[data-right] {
     background-color: lightgreen;
     color: black;
 }
