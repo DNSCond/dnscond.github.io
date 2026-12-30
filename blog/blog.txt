@@ -131,7 +131,8 @@ const blob = await db.export("application/vnd.sqlite3", options);
 
 await db.close();</code></pre>
 
-<p>what do you think? anything i missed, anything you want to add? is this just browser bloat or genuinely helpful? are the Simple things should be simple and Complex things be possible. "Simple things should be simple. Complex things should be possible".
+<p>what do you think? anything i missed, anything you want to add? is this just browser bloat or genuinely helpful?
+<p>>are the Simple things should be simple and Complex things be possible. "Simple things should be simple. Complex things should be possible".
 
 well, i made it using Imagination First, Problems Later.
 --- 2026-12-29T21:26:12Z DNSCond
