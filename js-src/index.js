@@ -27,10 +27,8 @@ await moveFiles();
             await fs.copyFile(path.resolve(pathName, fileName), path.resolve(dirname, "../dist", ...rest, fileName));
         }
         return undefined;
-    })).then(data => {
-        console.info(data);
-        return data;
-    }).then(contents => contents.map(content => content ? JSON.parse(extractBlogJson(content)) : null));
+    })).then(contents => contents.map(content => content ?
+        JSON.parse(extractBlogJson(content) ?? 'null') : null));
     await fs.writeFile(path.resolve(dirname, "../dist", 'output.json'), JSON.stringify(contentMaps, null, 2));
 }
 
