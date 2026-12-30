@@ -32,18 +32,18 @@ await moveFiles();
     //await fs.writeFile(path.resolve(dirname, "../dist", 'output.json'), JSON.stringify(contentMaps, null, 2));
     for (const contentMap of contentMaps) {
         if (contentMap) {
-            const xcanoncial = htmlspecialchars12(contentMap?.headers?.xcanoncial),
+            const xcanonical = htmlspecialchars12(contentMap?.headers?.xcanonical),
                 dt = new Date(contentMap?.datetime * 1000).toUTCString(),
                 title = htmlspecialchars12(contentMap?.headers?.title);
             // noinspection HtmlExtraClosingTag
-            step2.push(`<item><title>${title}</title><link>${xcanoncial}</link><pubDate>${dt}</pubDate></item>`);
+            step2.push(`<item><title>${title}</title><link>${xcanonical}</link><pubDate>${dt}</pubDate></item>`);
         }
     }
     {
         const title = 'DNSCond\'s Blog', pathName = path.resolve(dirname, "../dist", 'channel.rss');
         let rss = `<rss version="2.0"><channel><title>${title}</title><language>en-us</language>`;
         rss += `<description>${title}</description><docs>https://www.rssboard.org/rss-specification`;
-        rss += `</docs>\n<generator>DNSCond-RSS/0.1.2</generator><link>https://antrequest.nl/</link>`;
+        rss += `</docs>\n<generator>DNSCond-RSS/0.1.4</generator><link>https://antrequest.nl/</link>`;
         rss += `<ttl>1440</ttl>\n<lastBuildDate>${runAt.toUTCString()}</lastBuildDate>\n` + step2.join('\n');
         await fs.writeFile(pathName, `<?xml version="1.0" encoding="UTF-8"?>${rss}</channel></rss>`);
     }
