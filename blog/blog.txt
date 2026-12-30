@@ -8,26 +8,26 @@ but what could the api look like if it were redesigned today?
 
 <h2>How About This</h2>
 
-<pre><code codelang=text/javascript>import RelationalDB from "imaginary://relationaldb";
+<pre><code codelang=text/javascript>import RelationalDB from "imaginary://relationaldb";</code></pre>
 
-// create a new empty db
-const db = new RelationalDB("database name");
+<p>create a new empty db
+<pre><code codelang=text/javascript>const db = new RelationalDB("database name");</code></pre>
 
-// import a db from sqlite
-const db = await RelationalDB.import(sqliteBlob, "application/vnd.sqlite3");
+<p>import a db from sqlite
+<pre><code codelang=text/javascript>const db = await RelationalDB.import(sqliteBlob, "application/vnd.sqlite3");</code></pre>
 
-// RelationalDB is async. make sure its ready to avoid "InvalidStateError" DOMExceptions.
-await db.ready; // undefined
+<p>RelationalDB is async. make sure its ready to avoid <code>"InvalidStateError" DOMException</code>s.
+<pre><code codelang=text/javascript>await db.ready; // Promise&lt;undefined&gt;</code></pre>
 
-// lets make a database table
-// Symbol.asyncDispose will clean up after you.
-await using table = db.createTable("table-name");
+<p>lets make a database table. <code>Symbol.asyncDispose</code> will clean up after you.
+<pre><code codelang=text/javascript>await using table = db.createTable("table-name");</code></pre>
 
-// a field is a collmn in database terminlogy, an entry is a row, and a value is a cell.
+<p>a field is a collumn in database terminology, an entry is a row, and a value is a cell.
 
-// a field has a type, just like mariadb. to avoid having to explain and make names i just pick object representations that do it for me. here Temporal.Instant means a unix epoch without calendar or timezone.
-// no need for async, that only happens when we commit.
-const field = table.makeField("field-name", "Temporal.Instant");
+<p>a field has a type, just like mariadb. to avoid having to explain and make names i just pick object representations
+that do it for me. here Temporal.Instant means a unix epoch without calendar or timezone.
+no need for async, that only happens when we commit.
+<pre><code codelang=text/javascript>const field = table.makeField("field-name", "Temporal.Instant");
 /* other types include
 
 - "Temporal.ZonedDateTime"
@@ -35,104 +35,105 @@ const field = table.makeField("field-name", "Temporal.Instant");
 - "Temporal.PlainDate"
 - "Temporal.PlainTime"
 - other temporal types. but not Date.
-- "DOMString" (alias "string")
-- "USVString" (for unicode scalar values)
+- "DOMString"
+- "string" (alias of "DOMString")
+- "USVString" (for Unicode scalar values)
 - "Number" (why so many number types, just like js RelationalDB is Number (ieee 754 binary64) only)
 - "HTMLElement" (all HTMLElement classes are allowed, but it would be too long to list them all. only the tagName, attributes and children are saved)
 - "JSON" (JSON.stringify called with the inserted value)
 - "Uint8Array" (other Typed arrays are also allowed)
 - "Blob"
 - "File" (File System Access Handles would be too confusing to include)
-*/
+*/</code></pre>
 
-// If you need both asynchronous and synchronous methods, synchronous is the exception
-// https://www.w3.org/TR/design-principles/#async-by-default
-table.commitSync();
+<p><A href=https://www.w3.org/TR/design-principles/#async-by-default
+>If you need both asynchronous and synchronous methods, synchronous is the exception</a>
+<pre><code codelang=text/javascript>table.commitSync();</code></pre>
 
-// now that the table is commited it is ready to use!
-await using tr = table.startTransaction();
+<p>now that the table is commited it is ready to use!
+<pre><code codelang=text/javascript>await using tr = table.startTransaction();</code></pre>
 
-// lets write some data
-const insertion = tr.insert({
-"field-name": Temporal.Now.instant(),
-});
+<p>lets write some data
+<pre><code codelang=text/javascript>const insertion = tr.insert({
+    "field-name": Temporal.Now.instant(),
+});</code></pre>
 
-// the type you specified doesnt have to be exact, semantic correctness is all that matters in my opinion. this works too!
-tr.insert({
-"field-name": new Date,
-});
+<p>the type you specified doesnt have to be exact, semantic correctness is all that matters in my opinion. this works too!
+<pre><code codelang=text/javascript>tr.insert({
+    "field-name": new Date,
+});</code></pre>
 
-// or this
-tr.insert({
-"field-name": Date.now(),
-});
+<p>or this
+<pre><code codelang=text/javascript>tr.insert({
+    "field-name": Date.now(),
+});</code></pre>
 
-// this however, wont
-tr.insert({
-"field-name": 5n,
-}); // TypeError: cannot convert BigInt to Number implicitly.
+<p>this however, wont
+<pre><code codelang=text/javascript>tr.insert({
+    "field-name": 5n,
+}); // TypeError: cannot convert BigInt to Number implicitly.</code></pre>
 
-// RelationalDB is acid, but only if you actually await.
-// otherwise its errorful.
-await tr.commit();
+<p>RelationalDB is acid, but only if you actually await.
+otherwise its errorful.
+<pre><code codelang=text/javascript>await tr.commit();</code></pre>
 
-// RelationalDB doesnt have to be acid
+<p>RelationalDB doesnt have to be acid
 
-const nonacid = new RelationalDB("non acid", {acidMode: "eventual"}); // vs "true-acid" which is the default.
+<pre><code codelang=text/javascript>const nonacid = new RelationalDB("non acid", {acidMode: "eventual"}); // vs "true-acid" which is the default.</code></pre>
 
-await RelationalDB.import(sqliteBlob, "application/vnd.sqlite3", {acidMode: "eventual"}); // it even works when importing.
+<pre><code codelang=text/javascript>await RelationalDB.import(sqliteBlob, "application/vnd.sqlite3", {acidMode: "eventual"}); // it even works when importing.</code></pre>
 
-// there are 2 ways to query.
-import RelationalDB, {Expr} from "imaginary://relationaldb";
+<p>there are 2 ways to query.
+<pre><code codelang=text/javascript>import RelationalDB, {Expr} from "imaginary://relationaldb";</code></pre>
 
-const selection = db.select(["field-name1", "field-name2"], "table-name");
+<pre><code codelang=text/javascript>const selection = db.select(["field-name1", "field-name2"], "table-name");</code></pre>
 
-// this is called a where clause. where clauses are only invoked when an entry is considered to be returned, so be careful with state changing stuff like Date.now.
-const now = Date.now();
-// when retrieving the values, types are canonical, even if you entered a Number, if you specified Temporal.Instant youll get a Temporal.Instant.
-selection.where(fieldObject => fieldObject["field-name1"].epochMilliseconds > now);
+<p>this is called a where clause. where clauses are only invoked when an entry is considered to be returned, so be careful
+with state changing stuff like <code>Date.now</code>.
+<pre><code codelang=text/javascript>const now = Date.now();</code></pre>
+<p>when retrieving the values, types are canonical, even if you entered a Number, if you specified Temporal.Instant youll get a Temporal.Instant.
+<pre><code codelang=text/javascript>selection.where(fieldObject => fieldObject["field-name1"].epochMilliseconds > now);</code></pre>
 
-// the other way to query
-// this has to evolve.
-selection.where(Expr("field-name1", ">", "5").and(Expr("field-name2", "startsWith", Expr("field-name3", "truncate", "6"))));
+<p>the other way to query. this has to evolve.
+<pre><code codelang=text/javascript>selection.where(Expr("field-name1", ">", "5").and(Expr("field-name2", "startsWith", Expr("field-name3", "truncate", "6"))));</code></pre>
 
-selection.orderBy("field-name1", "asc"); // or "desc"
+<pre><code codelang=text/javascript>selection.orderBy("field-name1", "asc"); // or "desc"</code></pre>
 
-// execution is an explicit operation.
-for await (let entry of selection) {} // "InvalidStateError" DOMException
+<p>execution is an explicit operation.
+<pre><code codelang=text/javascript>for await (let entry of selection) {} // "InvalidStateError" DOMException</code></pre>
 
-// its query time! resolves when the first entries can be read.
-await selection.exec();
+<p>its query time! resolves when the first entries can be read.
+<pre><code codelang=text/javascript>await selection.exec();</code></pre>
 
-// now do it!
-for await (let entry of selection) {
+<p>now do it!
+<pre><code codelang=text/javascript>for await (let entry of selection) {
     console.log(entry);
-}
+}</code></pre>
 
-// however after exec()
-selection.where(...); // "InvalidStateError" DOMException.
+<p>however after <code>exec()</code>
+<pre><code codelang=text/javascript>selection.where(...); // "InvalidStateError" DOMException.</code></pre>
 
-// where clauses run in the order you made them in.
+<p>where clauses run in the order you made them in.
 
-// you can even clone a query. quite handy if you need to reuse it.
-const newQuery = selection.clone();
+<p>you can even clone a query. quite handy if you need to reuse it.
+<pre><code codelang=text/javascript>const newQuery = selection.clone();</code></pre>
 
-// transactions dont close automatically
-const tr = db.startTransaction();
+<p>transactions dont close automatically
+<pre><code codelang=text/javascript>const tr = db.startTransaction();</code></pre>
 
-// this tr will never close until we call Symbol.asyncDispose or tr.close(). handy for long async work.
-// tr.commit and tr.rollback close the transaction automatically. Symbol.asyncDispose and close are aliases of rollback.
+<p>this tr will never close until we call Symbol.asyncDispose or tr.close(). handy for long async work.
+<p>tr.commit and tr.rollback close the transaction automatically. Symbol.asyncDispose and close are aliases of rollback.
 
-// export the database
-const blob = await db.export("application/vnd.sqlite3", options);
-// options.unfinishedTransactions can be either "throw" to throw or "lastsnapshot" to export the last snapshot.
+<p>export the database
+<pre><code codelang=text/javascript>const blob = await db.export("application/vnd.sqlite3", options);</code></pre>
+<p>options.unfinishedTransactions can be either "throw" to throw or "lastsnapshot" to export the last snapshot.
 
-// close the db.
+<p>close the db.
 
-await db.close();</code></pre>
+<pre><code codelang=text/javascript>await db.close();</code></pre>
 
 <p>what do you think? anything i missed, anything you want to add? is this just browser bloat or genuinely helpful?
-<p>>are the Simple things should be simple and Complex things be possible. "Simple things should be simple. Complex things should be possible".
+<p>are the Simple things should be simple and Complex things be possible. "Simple things should be simple. Complex things should be possible".
 
 well, i made it using Imagination First, Problems Later.
 --- 2026-12-29T21:26:12Z DNSCond
