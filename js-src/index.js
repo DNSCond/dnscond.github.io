@@ -40,6 +40,7 @@ await moveFiles();
         }
     }
     {
+        step2.reverse();
         const title = 'DNSCond\'s Blog', pathName = path.resolve(dirname, "../dist", 'channel.rss');
         let rss = `<rss version="2.0"><channel><title>${title}</title><language>en-us</language>`;
         rss += `<description>${title}</description><docs>https://www.rssboard.org/rss-specification`;
