@@ -1,7 +1,139 @@
---- 2026-12-30T09:55:11Z DNSCond
-title: Changed Font
+--- 2026-12-30T11:37:38Z ANTRequest
+title: Exploring nonsense, One Api At A Time: indexeddb
+series: Exploring nonsense, One Api At A Time
 
-i changed the font
+<p>indexeddb is a database natively available in the browser.
+
+but what could the api look like if it were redesigned today?
+
+<h2>How About This</h2>
+
+<pre><code codelang=text/javascript>import RelationalDB from "imaginary://relationaldb";
+
+// create a new empty db
+const db = new RelationalDB("database name");
+
+// import a db from sqlite
+const db = await RelationalDB.import(sqliteBlob, "application/vnd.sqlite3");
+
+// RelationalDB is async. make sure its ready to avoid "InvalidStateError" DOMExceptions.
+await db.ready; // undefined
+
+// lets make a database table
+// Symbol.asyncDispose will clean up after you.
+await using table = db.createTable("table-name");
+
+// a field is a collmn in database terminlogy, an entry is a row, and a value is a cell.
+
+// a field has a type, just like mariadb. to avoid having to explain and make names i just pick object representations that do it for me. here Temporal.Instant means a unix epoch without calendar or timezone.
+// no need for async, that only happens when we commit.
+const field = table.makeField("field-name", "Temporal.Instant");
+/* other types include
+
+- "Temporal.ZonedDateTime"
+- "Temporal.PlainDateTime"
+- "Temporal.PlainDate"
+- "Temporal.PlainTime"
+- other temporal types. but not Date.
+- "DOMString" (alias "string")
+- "USVString" (for unicode scalar values)
+- "Number" (why so many number types, just like js RelationalDB is Number (ieee 754 binary64) only)
+- "HTMLElement" (all HTMLElement classes are allowed, but it would be too long to list them all. only the tagName, attributes and children are saved)
+- "JSON" (JSON.stringify called with the inserted value)
+- "Uint8Array" (other Typed arrays are also allowed)
+- "Blob"
+- "File" (File System Access Handles would be too confusing to include)
+*/
+
+// If you need both asynchronous and synchronous methods, synchronous is the exception
+// https://www.w3.org/TR/design-principles/#async-by-default
+table.commitSync();
+
+// now that the table is commited it is ready to use!
+await using tr = table.startTransaction();
+
+// lets write some data
+const insertion = tr.insert({
+"field-name": Temporal.Now.instant(),
+});
+
+// the type you specified doesnt have to be exact, semantic correctness is all that matters in my opinion. this works too!
+tr.insert({
+"field-name": new Date,
+});
+
+// or this
+tr.insert({
+"field-name": Date.now(),
+});
+
+// this however, wont
+tr.insert({
+"field-name": 5n,
+}); // TypeError: cannot convert BigInt to Number implicitly.
+
+// RelationalDB is acid, but only if you actually await.
+// otherwise its errorful.
+await tr.commit();
+
+// RelationalDB doesnt have to be acid
+
+const nonacid = new RelationalDB("non acid", {acidMode: "eventual"}); // vs "true-acid" which is the default.
+
+await RelationalDB.import(sqliteBlob, "application/vnd.sqlite3", {acidMode: "eventual"}); // it even works when importing.
+
+// there are 2 ways to query.
+import RelationalDB, {Expr} from "imaginary://relationaldb";
+
+const selection = db.select(["field-name1", "field-name2"], "table-name");
+
+// this is called a where clause. where clauses are only invoked when an entry is considered to be returned, so be careful with state changing stuff like Date.now.
+const now = Date.now();
+// when retrieving the values, types are canonical, even if you entered a Number, if you specified Temporal.Instant youll get a Temporal.Instant.
+selection.where(fieldObject => fieldObject["field-name1"].epochMilliseconds > now);
+
+// the other way to query
+// this has to evolve.
+selection.where(Expr("field-name1", ">", "5").and(Expr("field-name2", "startsWith", Expr("field-name3", "truncate", "6"))));
+
+selection.orderBy("field-name1", "asc"); // or "desc"
+
+// execution is an explicit operation.
+for await (let entry of selection) {} // "InvalidStateError" DOMException
+
+// its query time! resolves when the first entries can be read.
+await selection.exec();
+
+// now do it!
+for await (let entry of selection) {
+    console.log(entry);
+}
+
+// however after exec()
+selection.where(...); // "InvalidStateError" DOMException.
+
+// where clauses run in the order you made them in.
+
+// you can even clone a query. quite handy if you need to reuse it.
+const newQuery = selection.clone();
+
+// transactions dont close automatically
+const tr = db.startTransaction();
+
+// this tr will never close until we call Symbol.asyncDispose or tr.close(). handy for long async work.
+// tr.commit and tr.rollback close the transaction automatically. Symbol.asyncDispose and close are aliases of rollback.
+
+// export the database
+const blob = await db.export("application/vnd.sqlite3", options);
+// options.unfinishedTransactions can be either "throw" to throw or "lastsnapshot" to export the last snapshot.
+
+// close the db.
+
+await db.close();</code></pre>
+
+<p>what do you think? anything i missed, anything you want to add? is this just browser bloat or genuinely helpful? are the Simple things should be simple and Complex things be possible. "Simple things should be simple. Complex things should be possible".
+
+well, i made it using Imagination First, Problems Later.
 --- 2026-12-29T21:26:12Z DNSCond
 title: My First Post
 
