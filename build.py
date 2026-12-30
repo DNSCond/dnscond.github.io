@@ -22,11 +22,7 @@ def main():
         path = path.with_suffix('.html') if path.suffix == '.php' else path
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, 'wb') as file:
-            cont = resp.content
-            cont = re.sub(
-                b"<link href='/require/header3/nightLight\\.css\\.php\\?n=[01]' rel=stylesheet>",
-                b"<link href='/require/header3/nightLight.css' rel=stylesheet>", cont)
-            file.write(cont)
+            file.write(replacer(resp.content))
     response = requests.post(
         'http://localhost/dnscond.github.io/blog/parseSimpleChangelogTextFormat.php',
         data=(basepath / 'blog/blog.txt').read_text('utf8'))
@@ -47,22 +43,28 @@ def main():
         entry['headers']['fAuthor'] = entry['user']
         body = requests.post(url, data=body_text, headers=entry['headers']).content
         with open((basepath / 'blog' / (file_name + '.html')), 'wb') as file:
-            file.write(body)
+            file.write(replacer(body))
         # with open((basepath / 'blog' / (file_name + '.json')), 'wt', encoding='utf8') as file:
         #     json.dump(entry, file, indent=2)
         entry['url'] = file_name + '.html'
         entries.append(entry)
     body = requests.post('http://localhost/dnscond.github.io/blog/index.php', json=entries).content
     with open((basepath / 'blog' / 'index.html'), 'wb') as file:
-        file.write(body)
-    body = requests.post('http://localhost/dnscond.github.io/index.php', json=entries).content
+        file.write(replacer(body))
+    body = requests.post('http://localhost/dnscond.github.io/index.php?isntLocalhost=1', json=entries).content
     with open((basepath / 'index.html'), 'wb') as file:
-        file.write(body)
-        resp = requests.get('http://localhost/require/header3/nightLight.css.php')
+        file.write(replacer(body))
+    resp = requests.get('http://localhost/require/header3/nightLight.css.php')
     with open('./require/header3/nightLight.css', 'wb') as file:
-        file.write(resp.content)
+        file.write(replacer(resp.content))
     pass
 
+
+def replacer(cont):
+    return re.sub(
+        b"<link href='/require/header3/nightLight\\.css\\.php\\?n=[01]' rel=stylesheet>",
+        b"<link href='/require/header3/nightLight.css' rel=stylesheet>", cont)
+    pass
 
 if __name__ == '__main__':
     main()

@@ -2,7 +2,7 @@
 
 require_once "{$_SERVER['DOCUMENT_ROOT']}/require/header3/head3.php";
 create_head3($title = 'DNSCond\'s Blog', [
-    'siteOverride' => "https://dnscond.github.io", 'stylelinks' => ['style.css'],
+    'siteOverride' => "https://dnscond.github.io", 'stylelinks' => ['../style.css'],
     'base' => '/', 'metatags' => [['referrer', 'no-referrer']], 'bread' => [
         ['text' => 'DNSCond.GitHub.io', 'href' => 'https://dnscond.github.io/'],
         ['text' => 'Blog', 'href' => 'https://dnscond.github.io/blog/'],
@@ -23,4 +23,3 @@ function mktimeTag(int $unixSeconds): string
     $displaytime = gmdate($displayfromat, $unixSeconds);
     return "<Time DateTime=$htmltime>$displaytime</Time>";
 }
-

@@ -9,7 +9,7 @@ create_head3($title = "{$_SERVER['HTTP_XTITLE']}", [
         ['text' => 'DNSCond.GitHub.io', 'href' => 'https://dnscond.github.io/'],
         ['text' => 'Blog', 'href' => 'https://dnscond.github.io/blog/'],
         ['text' => "{$_SERVER['HTTP_XTITLE']}", 'href' => "https://dnscond.github.io/blog/$BLOGURL"],
-    ],    'stylelinks' => ['style.css', 'data:text/css,h1{margin-top:0}'],
+    ], 'stylelinks' => ['../style.css', 'data:text/css,h1{margin-top:0}'],
     'canonical' => "https://dnscond.github.io/blog/$BLOGURL",
     'localhostIconOverride' => '/favicon.ico',
 ]);
