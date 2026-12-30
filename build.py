@@ -33,7 +33,7 @@ def main():
         body_html = entry['body']
         del entry['body']
         file_name = datetime.fromtimestamp(entry['datetime'], tz=timezone.utc).strftime("%Y%m%dT%H%M%S")
-        entry['headers']['xCanonical'] = f'https://dnscond.github.io/blog/{file_name}.html'
+        entry['headers']['xcanonical'] = f'https://dnscond.github.io/blog/{file_name}.html'
         script = json.dumps(entry, indent=1).replace('\x3c/', '\\u003c/')
         entry['body'] = body_html
         body_text = f"<SCRIPT type=application/prs.blog+json>{script}</SCRIPT>\n{entry['body']}"
