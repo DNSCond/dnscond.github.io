@@ -9,6 +9,16 @@
     padding: 1ch;
 }
 
+pre > code[data-wrong] {
+    background-color: tomato;
+    color: black;
+}
+
+pre > code[data-right] {
+    background-color: lightgreen;
+    color: black;
+}
+
 pre {
     text-wrap: wrap;
 }

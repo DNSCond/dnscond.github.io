@@ -76,6 +76,9 @@ no need for async, that only happens when we commit.
 >If you need both asynchronous and synchronous methods, synchronous is the exception</a>
 <pre><code codelang=text/javascript>table.commitSync();</code></pre>
 
+<p>prefered:
+<pre><code codelang=text/javascript>table.commit();</code></pre>
+
 <p>now that the table is commited it is ready to use!
 <pre><code codelang=text/javascript>await using tr = table.startTransaction();</code></pre>
 

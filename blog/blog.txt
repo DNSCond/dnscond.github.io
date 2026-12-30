@@ -1,3 +1,8 @@
+--- 2026-12-30T14:58:40Z TEST
+title: test
+
+<pre><code codelang=text/javascript data-wrong>await promise</code></pre>
+<pre><code codelang=text/javascript data-right>await promise</code></pre>
 --- 2026-12-30T11:37:38Z ANTRequest
 title: Exploring nonsense, One Api At A Time: indexeddb
 series: Exploring nonsense, One Api At A Time
@@ -49,6 +54,9 @@ no need for async, that only happens when we commit.
 <p><A href=https://www.w3.org/TR/design-principles/#async-by-default
 >If you need both asynchronous and synchronous methods, synchronous is the exception</a>
 <pre><code codelang=text/javascript>table.commitSync();</code></pre>
+
+<p>prefered:
+<pre><code data-right codelang=text/javascript>table.commit();</code></pre>
 
 <p>now that the table is commited it is ready to use!
 <pre><code codelang=text/javascript>await using tr = table.startTransaction();</code></pre>
