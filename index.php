@@ -34,7 +34,7 @@ header_remove('content-security-policy') ?>
         <LI><P><a href=https://github.com/>Github (github.com)</a>
     </UL>
 </div>
-<div class=divs><?= '<h2>DNSCond\'s Blog</h2><OL>';
+<div class=divs><?= '<h2>DNSCond\'s Blog</h2>';
     $data = json_decode(file_get_contents('php://input'), true);
     foreach ($data as $item) echo "\n<LI><ARTicle><H2><a href=/blog/{$item['url']}>{$item['headers']['xtitle']}</a>" .
             "</H2>Written by <span>{$item['user']}</span> at " . mktimeTag(+$item['datetime']) . "</ARTicle>";
@@ -45,9 +45,7 @@ header_remove('content-security-policy') ?>
         $htmltime = gmdate($whatwg, $unixSeconds);
         $displaytime = gmdate($displayfromat, $unixSeconds);
         return "<Time DateTime=$htmltime>$displaytime</Time>";
-    }
-
-    echo "\n</OL>" ?></div>
+    } ?></div>
 <div class=divs>
     <h2>Convert Any Image File To Image/PNG</h2>
     <label>File to convert to png: <input type=file accept=image/*></label>
