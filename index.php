@@ -13,7 +13,7 @@ header_remove('content-security-policy') ?>
 <div class=divs>
     <h1><?= '<a href=https://github.com/DNSCond/>DNSCond</a>' . substr($title, 7) ?></h1>
     <p>Im <a href=https://github.com/DNSCond/>DNSCond</a> and i make Websites and ANTRequest's code.
-    i know a lot of js, php, and html, less of py and css, and am wanting to learn rust and wasm.
+        i know a lot of js, php, and html, less of py and css, and am wanting to learn rust and wasm.
     <h2>Things i made</h2>
     <h3>On my own site</h3>
     <ul>
@@ -37,8 +37,8 @@ header_remove('content-security-policy') ?>
 </div>
 <div class=divs><?= '<h2>DNSCond\'s Blog</h2>';
     $data = json_decode(file_get_contents('php://input'), true);
-    foreach ($data as $item) echo "\n<LI><ARTicle><H2><a href=/blog/{$item['url']}>{$item['headers']['xtitle']}</a>" .
-            "</H2>Written by <span>{$item['user']}</span> at " . mktimeTag(+$item['datetime']) . "</ARTicle>";
+    foreach ($data as $item) echo "\n<ARTicle><H2><a href=/blog/{$item['url']}>{$item['headers']['xtitle']}</a></H2>"
+            . "Written by <span>{$item['user']}</span> at " . mktimeTag(+$item['datetime']) . "</ARTicle>";
     function mktimeTag(int $unixSeconds): string
     {
         $whatwg = 'Y-m-d\\TH:i:s\\Z';
