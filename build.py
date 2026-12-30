@@ -32,12 +32,12 @@ def main():
     for entry in response.json():
         body_html = entry['body']
         del entry['body']
-        script = json.dumps(entry, indent=1).replace('</', '\\u003c/')
-        entry['body'] = body_html
-        body_text = ('<SCRIPT type=application/prs.blog+json>'
-                     f"{script}</SCRIPT>\n{entry['body']}")
-        entry['headers'] = {f'x{k}': v for k, v in entry['headers'].items()}
         file_name = datetime.fromtimestamp(entry['datetime'], tz=timezone.utc).strftime("%Y%m%dT%H%M%S")
+        entry['headers']['xCanonical'] = f'https://dnscond.github.io/blog/{file_name}.html'
+        script = json.dumps(entry, indent=1).replace('\x3c/', '\\u003c/')
+        entry['body'] = body_html
+        body_text = f"<SCRIPT type=application/prs.blog+json>{script}</SCRIPT>\n{entry['body']}"
+        entry['headers'] = {f'x{k}': v for k, v in entry['headers'].items()}
         entry['headers']['fDatetime'] = str(entry['datetime'])
         entry['headers']['xFileName'] = file_name + '.html'
         entry['headers']['fAuthor'] = entry['user']
@@ -65,6 +65,7 @@ def replacer(cont):
         b"<link href='/require/header3/nightLight\\.css\\.php\\?n=[01]' rel=stylesheet>",
         b"<link href='/require/header3/nightLight.css' rel=stylesheet>", cont)
     pass
+
 
 if __name__ == '__main__':
     main()

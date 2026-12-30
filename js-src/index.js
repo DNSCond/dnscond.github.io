@@ -6,7 +6,7 @@ import path from "node:path";
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 await fs.rm(path.resolve(dirname, '../dist'), {recursive: true, force: true});
 await fs.mkdir(path.resolve(dirname, "../dist"), {recursive: true});
-const outdir = path.resolve(dirname, '../dist');
+const outdir = path.resolve(dirname, '../dist'), runAt = new Date;
 const base = path.resolve(dirname, '..');
 await moveFiles();
 
@@ -14,8 +14,8 @@ await moveFiles();
     const rest = Array('blog');
     const pathName = path.resolve(base, ...rest);
     const files = await fs.readdir(pathName);
-    await fs.mkdir(path.resolve(outdir, ...rest), {recursive: true});
-    const contentMaps = await Promise.all(files.map(async fileName => {
+    await fs.mkdir(path.resolve(outdir, ...rest), {recursive: true}); // noinspection JSPrimitiveTypeWrapperUsage
+    const step2 = new Array, contentMaps = await Promise.all(files.map(async fileName => {
         if (fileName.endsWith('.html')) {
             return await fs.readFile(path.resolve(pathName, fileName), {encoding: 'utf8'}).then(
                 content => fs.writeFile(path.resolve(dirname, "../dist",
@@ -30,6 +30,27 @@ await moveFiles();
     })).then(contents => contents.map(content => content ?
         JSON.parse(extractBlogJson(content) ?? 'null') : null));
     await fs.writeFile(path.resolve(dirname, "../dist", 'output.json'), JSON.stringify(contentMaps, null, 2));
+    for (const contentMap of contentMaps) {
+        if (contentMap) {
+            const xcanoncial = htmlspecialchars12(contentMap?.headers?.xcanoncial),
+                title = htmlspecialchars12(contentMap?.headers?.title),
+                dt = new Date(contentMap * 1000).toUTCString();
+            // noinspection HtmlExtraClosingTag
+            step2.push(`<item><title>${title}</title><link>${xcanoncial}</link><pubDate>${dt}</pubDate></item>`);
+        }
+    }
+    {
+        const title = 'DNSCond\'s Blog', pathName = path.resolve(dirname, "../dist", 'channel.rss');
+        let rss = `<rss version="2.0"><channel><title>${title}</title><language>en-us</language>`;
+        rss += '<description>${title}</description><docs>https://www.rssboard.org/rss-specification</docs>';
+        rss += `<generator>DNSCond-RSS/0.1.0</generator><link>https://antrequest.nl/</link><ttl>1440</ttl>\n`;
+        rss += `<!--ttl is minutes--><lastBuildDate>${runAt.toUTCString()}</lastBuildDate>` + step2.join('\n');
+        await fs.writeFile(pathName, `<?xml version="1.0" encoding="UTF-8"?>${rss}</channel></rss>`);
+    }
+}
+
+function htmlspecialchars12(strx) {
+    return strx?.replace(/&/g, '&amp;')?.replace(/\x3c/g, '&lt;');
 }
 
 for (const fileName of [
