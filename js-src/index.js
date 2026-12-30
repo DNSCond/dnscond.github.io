@@ -11,17 +11,18 @@ const base = path.resolve(dirname, '..');
 await moveFiles();
 
 {
-    const rest = Array('blob');
+    const rest = Array('blog');
     const pathName = path.resolve(base, ...rest);
     const files = await fs.readdir(pathName);
     await fs.mkdir(path.resolve(outdir, ...rest), {recursive: true});
     const contentMaps = await Promise.all(files.map(async fileName => {
         if (fileName.endsWith('.html')) {
-        } else if (fileName.endsWith('.css') || fileName.endsWith('.js')) {
             return await fs.readFile(path.resolve(pathName, fileName), {encoding: 'utf8'}).then(
                 content => fs.writeFile(path.resolve(dirname, "../dist",
                     ...rest, fileName), content).then(() => content),
             );
+        } else if (fileName.endsWith('.css') || fileName.endsWith('.js')) {
+            await fs.copyFile(path.resolve(pathName, fileName), path.resolve(dirname, "../dist", ...rest, fileName));
         } else if (fileName.endsWith('.ico')) {
             await fs.copyFile(path.resolve(pathName, fileName), path.resolve(dirname, "../dist", ...rest, fileName));
         }

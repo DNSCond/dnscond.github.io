@@ -30,7 +30,7 @@ header_remove('content-security-policy') ?>
 <div class=divs>
     <h2>Resources</h2>
     <UL>
-        <LI><p><A href=https://developer.mozilla.org/en-US/>MDN (developer.mozilla.org)</A>
+        <LI><p><A href=https://developer.mozilla.org/>MDN (developer.mozilla.org)</A>
         <li><P><A href=https://developers.reddit.com/>Devvit (developers.reddit.com)</A>
         <LI><P><a href=https://github.com/>Github (github.com)</a>
     </UL>
