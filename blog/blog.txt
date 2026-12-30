@@ -1,8 +1,4 @@
---- 2026-12-30T14:58:40Z TEST
-title: test
 
-<pre><code codelang=text/javascript data-wrong>await promise</code></pre>
-<pre><code codelang=text/javascript data-right>await promise</code></pre>
 --- 2026-12-30T11:37:38Z ANTRequest
 title: Exploring nonsense, One Api At A Time: indexeddb
 series: Exploring nonsense, One Api At A Time
