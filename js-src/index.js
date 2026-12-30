@@ -11,6 +11,7 @@ await moveFiles();
 await moveFiles('blog');
 
 for (const fileName of [
+    'require/header3/nightLight.css',
     'require/header3/ANTStylesheet.css',
     'require/header3/domContentLoadedPromise.js',
     'require/JSONScript.js', 'gallery/favicon.ico']) {
