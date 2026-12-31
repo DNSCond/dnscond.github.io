@@ -17,14 +17,16 @@ header_remove('content-security-policy') ?>
     <h2>Things i made</h2>
     <h3>On my own site</h3>
     <ul>
-        <li><p><a href=https://antrequest.nl/>Character gallery</a>. Manually
-                updated. <a href=https://github.com/DNSCond/gallery/>GitHub Repository</a>.
-        <li><p><a href=https://antrequest.nl/dollmaker3/>Dollmaker</a>. Manually updated.
+        <li><p><a href=https://antrequest.nl/>Character gallery</a>.
+                <a href=https://github.com/DNSCond/gallery/>GitHub Repository</a>.
+        <li><p><a href=https://antrequest.nl/dollmaker3/>Dollmaker</a>.
                 <a href=https://github.com/DNSCond/dollmaker3/>GitHub Repository</a>.
-        <li><p><a href=https://antrequest.nl/gallery/comics>Comics</a>. Manually updated.
+        <li><p><a href=https://antrequest.nl/gallery/comics>Comics</a>.
         <li><p><a href=https://github.com/DNSCond/dnscond.github.io/>DNSCond.GitHub.io</a>.
         </li><!--<li><p><a href=https://antrequest.nl/hstspreloadhistory/>HSTS Preload List History Viewer</a>.
             Manually updated. <a href=https://github.com/DNSCond/hstspreloadhistory>GitHub Repository</a>.-->
+        <li><a href=https://dnscond.github.io/rust-time-js/rust_time_js/>rust_time_js</a> (rust create).
+            <a href=https://github.com/DNSCond/rust-time-js/>GitHub Repository</a>.
     </ul>
 </div>
 <div class=divs>
